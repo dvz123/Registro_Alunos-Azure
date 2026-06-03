@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Aluno - Registro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-global: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --border: #334155;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-global);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .input-block {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-block label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .input-block input, 
+        .input-block textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .input-block input:focus, 
+        .input-block textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            background-color: rgba(15, 23, 42, 0.9);
+        }
+
+        .input-block textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .required-mark {
+            color: var(--accent);
+            margin-left: 2px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent);
+            border: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .alert-box {
+            margin-top: 24px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            border-left: 4px solid transparent;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .alert-box.success {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #4ade80;
+            border-left-color: var(--success);
+        }
+
+        .alert-box.error {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border-left-color: var(--error);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <h2>Novo Cadastro</h2>
+        <p>Preencha os dados do estudante abaixo.</p>
+    </header>
+
+    <form id="cadastroForm">
+        <div class="input-block">
+            <label for="nome_complete">Nome Completo<span class="required-mark">*</span></label>
+            <input type="text" id="nome_complete" required maxlength="150" autocomplete="off">
+        </div>
+
+        <div class="input-block">
+            <label for="usuario_acesso">ID de Acesso<span class="required-mark">*</span></label>
+            <input type="text" id="usuario_acesso" required maxlength="50" autocomplete="off">
+        </div>
+
+        <div class="input-block">
+            <label for="senha_hash">Senha de Segurança<span class="required-mark">*</span></label>
+            <input type="password" id="senha_hash" required>
+        </div>
+
+        <div class="input-block">
+            <label for="email_aluno">Endereço de E-mail<span class="required-mark">*</span></label>
+            <input type="email" id="email_aluno" required maxlength="100" autocomplete="off">
+        </div>
+
+        <div class="input-block">
+            <label for="observacao">Notas Adicionais</label>
+            <textarea id="observacao" placeholder="Alguma observação importante..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="btnSalvar">Salvar Registro</button>
+    </form>
+
+    <div id="statusMsg" class="alert-box"></div>
+</div>
+
+<script>
+    document.getElementById('cadastroForm').addEventListener('submit', async (e) => {
+        // Bloqueia o recarregamento da página e o "?" na URL
+        e.preventDefault();
+        console.log("Formulário submetido! Iniciando requisição...");
+
+        const btn = document.getElementById('btnSalvar');
+        const feedback = document.getElementById('statusMsg');
+        
+        if (feedback) feedback.style.display = 'none';
+
+        // Desabilita o botão para evitar cliques múltiplos
+        btn.disabled = true;
+        btn.innerText = "Salvando...";
+
+        const payload = {
+            nome_complete: document.getElementById('nome_complete').value.trim(),
+            usuario_acesso: document.getElementById('usuario_acesso').value.trim(),
+            senha_hash: document.getElementById('senha_hash').value,
+            email_aluno: document.getElementById('email_aluno').value.trim(),
+            observacao: document.getElementById('observacao').value.trim()
+        };
+
+        try {
+            const response = await fetch('/api/alunos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                if (feedback) {
+                    feedback.innerText = data.mensagem || "Aluno cadastrado com sucesso!";
+                    feedback.className = "alert-box success";
+                    feedback.style.display = "block";
+                }
+                document.getElementById('cadastroForm').reset();
+            } else {
+                if (feedback) {
+                    feedback.innerText = data.erro || "Ocorreu um erro no cadastro.";
+                    feedback.className = "alert-box error";
+                    feedback.style.display = "block";
+                }
+            }
+        } catch (error) {
+            console.error("Erro capturado na requisição:", error);
+            if (feedback) {
+                feedback.innerText = "Falha ao conectar com o servidor da Azure.";
+                feedback.className = "alert-box error";
+                feedback.style.display = "block";
+            }
+        } finally {
+            // Restaura o botão ao estado original
+            btn.disabled = false;
+            btn.innerText = "Salvar Registro";
+        }
+    });
+</script>
+</body>
+</html>
